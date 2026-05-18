@@ -3,7 +3,31 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>http://localhost:1313/</loc>
-    <lastmod>2025-08-31T02:12:08-07:00</lastmod>
+    <lastmod>2025-08-31T16:49:01-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/operationunrealbuilding/</loc>
+    <lastmod>2025-08-31T16:49:01-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/spfiles/nvimlspsetup/</loc>
+    <lastmod>2025-08-31T15:04:04-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/spfiles/</loc>
+    <lastmod>2025-08-31T15:04:04-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/spfiles/unreal_files_rsp/</loc>
+    <lastmod>2025-08-31T14:23:36-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/spfiles/clangd_min_rsp/</loc>
+    <lastmod>2025-08-31T14:19:45-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/spfiles/compile_commands/</loc>
+    <lastmod>2025-08-31T14:13:11-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/sixtypercentcompilecommandsandrsp/</loc>
+    <lastmod>2025-08-31T14:02:31-07:00</lastmod>
+  </url><url>
+    <loc>http://localhost:1313/customscripts/</loc>
+    <lastmod>2025-08-31T13:50:56-07:00</lastmod>
   </url><url>
     <loc>http://localhost:1313/notes/</loc>
     <lastmod>2025-08-31T02:12:08-07:00</lastmod>

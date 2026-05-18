@@ -14,4 +14,4 @@ This site does not try to make the installation of Unreal Engine with Neovim eas
 Additionaly, spelling is a low priority for me as well. Things will be spelled wrong.
 
 ## Git repo 
-Git repo [https://github.com/Ant3ney/My_First_Neovim_Config.git](https://github.com/Ant3ney/My_First_Neovim_Config.git) this repo will be my working attempt at getting a neovim config to work with Unreal Engine and in the future, hopefully a place where an actual working config will be.
+Git repo [https://github.com/Ant3ney/Nvim_Unreal_Engine_Config](https://github.com/Ant3ney/Nvim_Unreal_Engine_Config) this repo will be my working attempt at getting a neovim config to work with Unreal Engine and in the future, hopefully a place where an actual working config will be.

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-us"
+  dir="ltr">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+<link rel="icon" type="image/ico" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="http://localhost:1313/android-chrome-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="http://localhost:1313/apple-touch-icon.png">
+
+<meta name="description" content=""/>
+
+
+
+<title>
+    
+    NVimLSPSetup | Unreal Engine Neovim Setup logs
+    
+</title>
+
+<link rel="canonical" href="http://localhost:1313/spfiles/nvimlspsetup/"/>
+
+<meta property="og:url" content="http://localhost:1313/spfiles/nvimlspsetup/">
+  <meta property="og:site_name" content="Unreal Engine Neovim Setup logs">
+  <meta property="og:title" content="NVimLSPSetup">
+  <meta property="og:description" content="Config file. (called during init.lua)#local caps = vim.lsp.protocol.make_client_capabilities() caps.offsetEncoding = { &#34;utf-8&#34;, &#34;utf-16&#34; } -- or { &#34;utf-16&#34; } caps.textDocument.completion = caps.textDocument.completion or {} caps.textDocument.completion.snippetSupport = true caps.textDocument.completion.editsNearCursor = true vim.lsp.config(&#39;clangd&#39;, { cmd = { [[C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\Llvm\x64\bin\clangd.exe]], &#39;--background-index&#39;, &#39;--clang-tidy&#39;, &#39;--header-insertion=never&#39;, &#39;--completion-style=detailed&#39;, &#39;--all-scopes-completion&#39;, &#39;--compile-commands-dir=C:/Users/antho/Desktop/AnthonysFolder/Games/pvh_landing/div/03/PVH&#39;, &#39;--log=verbose&#39;, -- MSVC/clang-cl discovery so system includes are resolved: &#39;--query-driver=C:/Program Files/Microsoft Visual Studio/2022/*/VC/Tools/MSVC/*/bin/**/cl.exe;C:/Program Files/Microsoft Visual Studio/2022/*/VC/Tools/Llvm/bin/clang-cl.exe;C:/Program Files/LLVM/bin/clang-cl.exe&#39;, &#34;--background-index&#34;, -- build &amp; persist project-wide index &#34;--pch-storage=disk&#34;, -- cache preambles on disk across sessions -- Use this ONLY if your DB is not at the project root: -- &#39;--compile-commands-dir=C:/Users/antho/Desktop/AnthonysFolder/Games/pvh_landing/div/03/PVH&#39;, }, filetypes = { &#39;c&#39;,&#39;cpp&#39;,&#39;objc&#39;,&#39;objcpp&#39;,&#39;h&#39;,&#39;hpp&#39;,&#39;hxx&#39;,&#39;hh&#39;,&#39;cc&#39;,&#39;cxx&#39; }, root_markers = { &#39;compile_commands.json&#39;, &#39;*.uproject&#39;, &#39;.git&#39;, &#39;.clangd&#39; }, capabilities = caps, }) print(&#34;Configed clangd lsp&#34;) After config#vim.lsp.enable(&#39;clangd&#39;) -- Override handler to filter unwanted clangd errors vim.lsp.handlers[&#34;textDocument/publishDiagnostics&#34;] = function(_, result, ctx, config) if not result.diagnostics then return end -- Define suppress list: substrings to match against clangd messages local suppress_patterns = { &#34;No matching member function for call to &#39;CreateDefaultSubobject&#39;&#34;, &#34;Base class &#39;.*&#39; has private copy constructor&#34;, &#34;Cannot initialize return object of type &#39;UObject %*&#39;&#34;, &#34;with an expression of type &#39;UDeathEffect&#39;&#34;, &#34;Cannot initialize object parameter of type &#39;IEnhancedInputSubsystemInterface&#39; with an expression of type &#39;UEnhancedInputLocalPlayerSubsystem&#39;&#34;, &#34;No viable conversion from &#39;struct FLogCategoryLogTemp&#39; to &#39;const FLogCategoryBase&#39;&#34;, &#34;Use of undeclared identifier &#39;GetController&#39;; did you mean &#39;AController&#39;&#34;, &#34;Use of undeclared identifier &#39;Super&#39;&#34;, &#34;Static assertion failed due to requirement &#39;TIsArrayOrRefOfTypeByPredicate&lt;const wchar_t&#34;, &#34;No member named &#39;GetCompileTimeVerbosity&#39; in &#39;FLogCategoryLogTemp&#39;&#34;, &#34;No member named &#39;IsSuppressed&#39; in &#39;FLogCategoryLogTemp&#39;&#34;, &#34;Cannot initialize object parameter of type &#39;IEnhancedInputSubsystemInterface&#39; with an expression of type &#39;UEnhancedInputLocalPlayerSubsystem&#39;&#34;, &#34;Use of undeclared identifier &#39;FindComponentByClass&#39;&#34;, &#34;Incomplete type &#39;ULocalPlayer&#39; named in nested name specifier&#34;, &#34;Out-of-line definition of &#39;%*_Implementation&#39; does not match any declaration in&#34;, &#34;Use of undeclared identifier &#39;HasAuthority&#39;&#34;, &#34;No member named &#39;GetComponentByClass&#39; in&#34; } -- Filter diagnostics local filtered = {} for _, diagnostic in ipairs(result.diagnostics) do local keep = true for _, pat in ipairs(suppress_patterns) do if diagnostic.message:match(pat) then keep = false break end end if keep then table.insert(filtered, diagnostic) end end result.diagnostics = filtered vim.lsp.diagnostic.on_publish_diagnostics(_, result, ctx, config) end vim.keymap.set(&#34;n&#34;, &#34;&lt;leader&gt;d&#34;, function() vim.diagnostic.open_float(nil, { focus = true, scope = &#34;cursor&#34; }) end, { desc = &#34;Show diagnostic in floating window&#34; }) vim.keymap.set(&#39;n&#39;, &#39;gd&#39;, function() vim.lsp.buf.definition() end) vim.diagnostic.config({signs=true, underline=true, severity_sort=true}) vim.keymap.set(&#34;n&#34;, &#34;&lt;leader&gt;fd&#34;, function() diagnostics_virtual_text = not diagnostics_virtual_text vim.diagnostic.config({ virtual_text = diagnostics_virtual_text }) print(&#34;Diagnostics virtual_text = &#34; .. tostring(diagnostics_virtual_text)) end, { desc = &#34;Toggle diagnostics virtual_text&#34; }) vim.g.unrealnvim_debug = true print(&#34;Enabled clangd LSP&#34;)">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="spfiles">
+    <meta property="article:published_time" content="2025-08-31T15:04:04-07:00">
+    <meta property="article:modified_time" content="2025-08-31T15:04:04-07:00">
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/assets/combined.min.67f189d0989f9828517de4b268d2086902591a148147e2cfb3ba8c0ed79a22fd.css" media="all">
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+</head>
+
+
+
+
+
+<body class="auto">
+
+  <div class="content">
+    <header>
+      
+
+<div class="header">
+
+    
+
+    <h1 class="header-title">
+        <a href="http://localhost:1313/">Unreal Engine Neovim Setup logs</a>
+    </h1>
+
+    <div class="header-menu">
+        
+
+        
+    </div>
+
+    
+
+</div>
+
+    </header>
+
+    <main class="main">
+      
+
+
+
+
+<div class="breadcrumbs"><a href="/">Home</a><span class="breadcrumbs-separator">/</span><a href="/spfiles/">SPFiles</a><span class="breadcrumbs-separator">/</span>
+        <a href="/spfiles/nvimlspsetup/">NVimLSPSetup</a></div>
+
+
+<div >
+  <article>
+    <header class="single-intro-container">
+        
+        <h1 class="single-title">NVimLSPSetup</h1>
+        
+        <div class="single-subsummary">
+          
+          <div>
+            
+            <p class="single-date">
+              <time datetime="2025-08-31T15:04:04-07:00">August 31, 2025</time>
+            </p>
+          </div>
+        </div>
+        
+    </header>
+    
+    <div class="single-content">
+      <h2 class="heading" id="config-file-called-during-initlua">
+  Config file. (called during init.lua)
+  <a class="anchor" href="#config-file-called-during-initlua">#</a>
+</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-lua" data-lang="lua"><span style="display:flex;"><span><span style="color:#66d9ef">local</span> caps <span style="color:#f92672">=</span> vim.lsp.protocol.make_client_capabilities()
+</span></span><span style="display:flex;"><span>caps.offsetEncoding <span style="color:#f92672">=</span> { <span style="color:#e6db74">&#34;utf-8&#34;</span>, <span style="color:#e6db74">&#34;utf-16&#34;</span> }   <span style="color:#75715e">-- or { &#34;utf-16&#34; }</span>
+</span></span><span style="display:flex;"><span>caps.textDocument.completion <span style="color:#f92672">=</span> caps.textDocument.completion <span style="color:#f92672">or</span> {}
+</span></span><span style="display:flex;"><span>caps.textDocument.completion.snippetSupport <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>caps.textDocument.completion.editsNearCursor <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>vim.lsp.config(<span style="color:#e6db74">&#39;clangd&#39;</span>, {
+</span></span><span style="display:flex;"><span>  cmd <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">[[C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\Llvm\x64\bin\clangd.exe]]</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;--background-index&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;--clang-tidy&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;--header-insertion=never&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;--completion-style=detailed&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;--all-scopes-completion&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;--compile-commands-dir=C:/Users/antho/Desktop/AnthonysFolder/Games/pvh_landing/div/03/PVH&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;--log=verbose&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- MSVC/clang-cl discovery so system includes are resolved:</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;--query-driver=C:/Program Files/Microsoft Visual Studio/2022/*/VC/Tools/MSVC/*/bin/**/cl.exe;C:/Program Files/Microsoft Visual Studio/2022/*/VC/Tools/Llvm/bin/clang-cl.exe;C:/Program Files/LLVM/bin/clang-cl.exe&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;--background-index&#34;</span>,         <span style="color:#75715e">-- build &amp; persist project-wide index</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;--pch-storage=disk&#34;</span>,         <span style="color:#75715e">-- cache preambles on disk across sessions</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- Use this ONLY if your DB is not at the project root:</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">-- &#39;--compile-commands-dir=C:/Users/antho/Desktop/AnthonysFolder/Games/pvh_landing/div/03/PVH&#39;,</span>
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  filetypes <span style="color:#f92672">=</span> { <span style="color:#e6db74">&#39;c&#39;</span>,<span style="color:#e6db74">&#39;cpp&#39;</span>,<span style="color:#e6db74">&#39;objc&#39;</span>,<span style="color:#e6db74">&#39;objcpp&#39;</span>,<span style="color:#e6db74">&#39;h&#39;</span>,<span style="color:#e6db74">&#39;hpp&#39;</span>,<span style="color:#e6db74">&#39;hxx&#39;</span>,<span style="color:#e6db74">&#39;hh&#39;</span>,<span style="color:#e6db74">&#39;cc&#39;</span>,<span style="color:#e6db74">&#39;cxx&#39;</span> },
+</span></span><span style="display:flex;"><span>  root_markers <span style="color:#f92672">=</span> { <span style="color:#e6db74">&#39;compile_commands.json&#39;</span>, <span style="color:#e6db74">&#39;*.uproject&#39;</span>, <span style="color:#e6db74">&#39;.git&#39;</span>, <span style="color:#e6db74">&#39;.clangd&#39;</span> },
+</span></span><span style="display:flex;"><span>  capabilities <span style="color:#f92672">=</span> caps,
+</span></span><span style="display:flex;"><span>})
+</span></span><span style="display:flex;"><span>print(<span style="color:#e6db74">&#34;Configed clangd lsp&#34;</span>)
+</span></span></code></pre></div><h2 class="heading" id="after-config">
+  After config
+  <a class="anchor" href="#after-config">#</a>
+</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-lua" data-lang="lua"><span style="display:flex;"><span>vim.lsp.enable(<span style="color:#e6db74">&#39;clangd&#39;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- Override handler to filter unwanted clangd errors</span>
+</span></span><span style="display:flex;"><span>vim.lsp.handlers[<span style="color:#e6db74">&#34;textDocument/publishDiagnostics&#34;</span>] <span style="color:#f92672">=</span> <span style="color:#66d9ef">function</span>(_, result, ctx, config)
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> result.diagnostics <span style="color:#66d9ef">then</span> <span style="color:#66d9ef">return</span> <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">-- Define suppress list: substrings to match against clangd messages</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">local</span> suppress_patterns <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;No matching member function for call to &#39;CreateDefaultSubobject&#39;&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;Base class &#39;.*&#39; has private copy constructor&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;Cannot initialize return object of type &#39;UObject %*&#39;&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;with an expression of type &#39;UDeathEffect&#39;&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;Cannot initialize object parameter of type &#39;IEnhancedInputSubsystemInterface&#39; with an expression of type &#39;UEnhancedInputLocalPlayerSubsystem&#39;&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;No viable conversion from &#39;struct FLogCategoryLogTemp&#39; to &#39;const FLogCategoryBase&#39;&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;Use of undeclared identifier &#39;GetController&#39;; did you mean &#39;AController&#39;&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;Use of undeclared identifier &#39;Super&#39;&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;Static assertion failed due to requirement &#39;TIsArrayOrRefOfTypeByPredicate&lt;const wchar_t&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;No member named &#39;GetCompileTimeVerbosity&#39; in &#39;FLogCategoryLogTemp&#39;&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;No member named &#39;IsSuppressed&#39; in &#39;FLogCategoryLogTemp&#39;&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;Cannot initialize object parameter of type &#39;IEnhancedInputSubsystemInterface&#39; with an expression of type &#39;UEnhancedInputLocalPlayerSubsystem&#39;&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;Use of undeclared identifier &#39;FindComponentByClass&#39;&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;Incomplete type &#39;ULocalPlayer&#39; named in nested name specifier&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;Out-of-line definition of &#39;%*_Implementation&#39; does not match any declaration in&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;Use of undeclared identifier &#39;HasAuthority&#39;&#34;</span>,
+</span></span><span style="display:flex;"><span>	  <span style="color:#e6db74">&#34;No member named &#39;GetComponentByClass&#39; in&#34;</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">-- Filter diagnostics</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">local</span> filtered <span style="color:#f92672">=</span> {}
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">for</span> _, diagnostic <span style="color:#66d9ef">in</span> ipairs(result.diagnostics) <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">local</span> keep <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> _, pat <span style="color:#66d9ef">in</span> ipairs(suppress_patterns) <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">if</span> diagnostic.message:match(pat) <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        keep <span style="color:#f92672">=</span> <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">break</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> keep <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>      table.insert(filtered, diagnostic)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  result.diagnostics <span style="color:#f92672">=</span> filtered
+</span></span><span style="display:flex;"><span>  vim.lsp.diagnostic.on_publish_diagnostics(_, result, ctx, config)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>vim.keymap.set(<span style="color:#e6db74">&#34;n&#34;</span>, <span style="color:#e6db74">&#34;&lt;leader&gt;d&#34;</span>, <span style="color:#66d9ef">function</span>()
+</span></span><span style="display:flex;"><span>  vim.diagnostic.open_float(<span style="color:#66d9ef">nil</span>, { focus <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>, scope <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;cursor&#34;</span> })
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>, { desc <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Show diagnostic in floating window&#34;</span> })
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>vim.keymap.set(<span style="color:#e6db74">&#39;n&#39;</span>, <span style="color:#e6db74">&#39;gd&#39;</span>, <span style="color:#66d9ef">function</span>()
+</span></span><span style="display:flex;"><span>	vim.lsp.buf.definition()
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>vim.diagnostic.config({signs<span style="color:#f92672">=</span><span style="color:#66d9ef">true</span>, underline<span style="color:#f92672">=</span><span style="color:#66d9ef">true</span>, severity_sort<span style="color:#f92672">=</span><span style="color:#66d9ef">true</span>})
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>vim.keymap.set(<span style="color:#e6db74">&#34;n&#34;</span>, <span style="color:#e6db74">&#34;&lt;leader&gt;fd&#34;</span>, <span style="color:#66d9ef">function</span>()
+</span></span><span style="display:flex;"><span>  diagnostics_virtual_text <span style="color:#f92672">=</span> <span style="color:#f92672">not</span> diagnostics_virtual_text
+</span></span><span style="display:flex;"><span>  vim.diagnostic.config({ virtual_text <span style="color:#f92672">=</span> diagnostics_virtual_text })
+</span></span><span style="display:flex;"><span>  print(<span style="color:#e6db74">&#34;Diagnostics virtual_text = &#34;</span> <span style="color:#f92672">..</span> tostring(diagnostics_virtual_text))
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">end</span>, { desc <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Toggle diagnostics virtual_text&#34;</span> })
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>vim.g.unrealnvim_debug <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>print(<span style="color:#e6db74">&#34;Enabled clangd LSP&#34;</span>)
+</span></span></code></pre></div>
+    </div>
+  </article>
+
+  
+
+  
+
+  
+  
+
+<div class="single-pagination">
+    <hr />
+
+    <div class="flexnowrap">
+
+        <div class="single-pagination-prev">
+            
+            <div class="single-pagination-container-prev">
+                <div class="single-pagination-text">←</div>
+                <div class="single-pagination-text">
+                    <a href="/spfiles/unreal_files_rsp/">
+                        Unreal_Files_RSP
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="single-pagination-next">
+            
+        </div>
+
+    </div>
+
+    <hr />
+</div>
+
+
+
+  
+
+  
+
+  
+  <div class="back-to-top">
+    <a href="#top">
+      back to top
+    </a>
+  </div>
+  
+
+</div>
+
+
+    </main>
+  </div>
+
+  
+  
+
+
+
+
+
+    
+
+
+
+
+  <footer>
+    
+
+    
+    
+
+
+
+
+
+    
+
+
+
+
+    
+    <p>Powered by
+        <a href="https://gohugo.io/">Hugo</a>
+        and
+        <a href="https://github.com/tomfran/typo">tomfran/typo</a>
+    </p>
+    
+    
+    
+
+
+  </footer>
+
+  
+</body>
+
+<script src="/js/theme-switch.js"></script>
+<script defer src="/js/copy-code.js"></script>
+</html>

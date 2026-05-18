@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en-us"
+  dir="ltr">
+
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+<link rel="icon" type="image/ico" href="http://localhost:1313/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="http://localhost:1313/android-chrome-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="http://localhost:1313/apple-touch-icon.png">
+
+<meta name="description" content=""/>
+
+
+
+<title>
+    
+    OperationUnrealBuilding | Unreal Engine Neovim Setup logs
+    
+</title>
+
+<link rel="canonical" href="http://localhost:1313/operationunrealbuilding/"/>
+
+<meta property="og:url" content="http://localhost:1313/operationunrealbuilding/">
+  <meta property="og:site_name" content="Unreal Engine Neovim Setup logs">
+  <meta property="og:title" content="OperationUnrealBuilding">
+  <meta property="og:description" content="This section represents my attempt to get the LSP to work with the database via the UE5 commands. Unreal comes with commands to Build the compile commands json file. That file is required inorder to make the LSP (clang) aware of your projects enviroment.
+Lead#Use this command
+&#34;C:\Program Files\Epic Games\UE_5.5\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildToo l.exe&#34; -mode=GenerateClangDatabase -project=&#34;C:\Users\antho\Desktop\AnthonysFolder\Games\pvh_landing\div\03\PVH\PrimevalHorizon.uproject&#34; -game -engine -Out putDir=&#34;C:\Users\antho\Desktop\AnthonysFolder\Games\pvh_landing\div\03\PVH&#34; PrimevalHorizonEditor Development Win64 to make a compile commands json file. So far, this site mostly went over how to make your own compile command json file but if epic games has there own command to do it, chances are, it will fully work.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2025-08-31T16:49:01-07:00">
+    <meta property="article:modified_time" content="2025-08-31T16:49:01-07:00">
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/assets/combined.min.67f189d0989f9828517de4b268d2086902591a148147e2cfb3ba8c0ed79a22fd.css" media="all">
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+</head>
+
+
+
+
+
+<body class="auto">
+
+  <div class="content">
+    <header>
+      
+
+<div class="header">
+
+    
+
+    <h1 class="header-title">
+        <a href="http://localhost:1313/">Unreal Engine Neovim Setup logs</a>
+    </h1>
+
+    <div class="header-menu">
+        
+
+        
+    </div>
+
+    
+
+</div>
+
+    </header>
+
+    <main class="main">
+      
+
+
+
+
+<div class="breadcrumbs"><a href="/">Home</a><span class="breadcrumbs-separator">/</span>
+        <a href="/operationunrealbuilding/">OperationUnrealBuilding</a></div>
+
+
+<div >
+  <article>
+    <header class="single-intro-container">
+        
+        <h1 class="single-title">OperationUnrealBuilding</h1>
+        
+        <div class="single-subsummary">
+          
+          <div>
+            
+            <p class="single-date">
+              <time datetime="2025-08-31T16:49:01-07:00">August 31, 2025</time>
+            </p>
+          </div>
+        </div>
+        
+    </header>
+    
+    <div class="single-content">
+      <p>This section represents my attempt to get the LSP to work with the database via the UE5 commands. Unreal comes with commands to Build the compile commands json file. That file is required inorder to make the LSP (clang) aware of your projects enviroment.</p>
+<h1 class="heading" id="lead">
+  Lead
+  <a class="anchor" href="#lead">#</a>
+</h1>
+<p>Use this command</p>
+<pre tabindex="0"><code>&#34;C:\Program Files\Epic Games\UE_5.5\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildToo l.exe&#34; -mode=GenerateClangDatabase -project=&#34;C:\Users\antho\Desktop\AnthonysFolder\Games\pvh_landing\div\03\PVH\PrimevalHorizon.uproject&#34; -game -engine -Out putDir=&#34;C:\Users\antho\Desktop\AnthonysFolder\Games\pvh_landing\div\03\PVH&#34; PrimevalHorizonEditor Development Win64
+</code></pre><p>to make a compile commands json file. So far, this site mostly went over how to make your own compile command json file but if epic games has there own command to do it, chances are, it will fully work.</p>
+
+    </div>
+  </article>
+
+  
+
+  
+
+  
+  
+
+<div class="single-pagination">
+    <hr />
+
+    <div class="flexnowrap">
+
+        <div class="single-pagination-prev">
+            
+            <div class="single-pagination-container-prev">
+                <div class="single-pagination-text">←</div>
+                <div class="single-pagination-text">
+                    <a href="/sixtypercentcompilecommandsandrsp/">
+                        SixtyPercentCompileCommandsAndRSP
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="single-pagination-next">
+            
+        </div>
+
+    </div>
+
+    <hr />
+</div>
+
+
+
+  
+
+  
+
+  
+  <div class="back-to-top">
+    <a href="#top">
+      back to top
+    </a>
+  </div>
+  
+
+</div>
+
+
+    </main>
+  </div>
+
+  
+  
+
+
+
+
+
+    
+
+
+
+
+  <footer>
+    
+
+    
+    
+
+
+
+
+
+    
+
+
+
+
+    
+    <p>Powered by
+        <a href="https://gohugo.io/">Hugo</a>
+        and
+        <a href="https://github.com/tomfran/typo">tomfran/typo</a>
+    </p>
+    
+    
+    
+
+
+  </footer>
+
+  
+</body>
+
+<script src="/js/theme-switch.js"></script>
+<script defer src="/js/copy-code.js"></script>
+</html>

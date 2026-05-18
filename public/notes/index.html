@@ -41,7 +41,8 @@
 <meta property="og:url" content="http://localhost:1313/notes/">
   <meta property="og:site_name" content="Unreal Engine Neovim Setup logs">
   <meta property="og:title" content="Notes">
-  <meta property="og:description" content="Nvim LSP config docs#zadirion Unreal.nvim#Minimal Nvim LSP setup#Compile commands doc#More Compile commands docs#A redit post where someone figured this out#[](Chat GPT Archive (Comming Soon))#">
+  <meta property="og:description" content="Operation Unreal Building#This section represents my attempt to get the LSP to work with the database via the UE5 commands. Unreal comes with commands to Build the compile commands json file. That file is required inorder to make the LSP (clang) aware of your projects enviroment.
+Links#Nvim LSP config docs#zadirion Unreal.nvim#Minimal Nvim LSP setup#Compile commands doc#More Compile commands docs#A redit post where someone figured this out#An Epic Games Post about how to do this#Bear, a tool to make clangd database files#[](Chat GPT Archive (Comming Soon))#Commands to Build ClangD database for project#(commands and scripts to build compile_commands.json)">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:published_time" content="2025-08-31T02:12:08-07:00">
@@ -131,7 +132,17 @@
     </header>
     
     <div class="single-content">
-      <h2 class="heading" id="nvim-lsp-config-docs">
+      <h1 class="heading" id="operation-unreal-building">
+  <a href="/OperationUnrealBuilding">Operation Unreal Building</a>
+  <a class="anchor" href="#operation-unreal-building">#</a>
+</h1>
+<p>This section represents my attempt to get the LSP to work with the database via the UE5 commands. Unreal comes with commands to Build the compile commands
+json file. That file is required inorder to make the LSP (clang) aware of your projects enviroment.</p>
+<h1 class="heading" id="links">
+  Links
+  <a class="anchor" href="#links">#</a>
+</h1>
+<h2 class="heading" id="nvim-lsp-config-docs">
   <a href="https://neovim.io/doc/user/lsp.html">Nvim LSP config docs</a>
   <a class="anchor" href="#nvim-lsp-config-docs">#</a>
 </h2>
@@ -155,9 +166,26 @@
   <a href="https://www.reddit.com/r/unrealengine/comments/1ldyfjn/using_clang_intellisense_with_unrealengine">A redit post where someone figured this out</a>
   <a class="anchor" href="#a-redit-post-where-someone-figured-this-out">#</a>
 </h2>
+<h2 class="heading" id="an-epic-games-post-about-how-to-do-this">
+  <a href="https://forums.unrealengine.com/t/ghttps://github.com/rizsotto/Bearet-compile-commands-json/433389">An Epic Games Post about how to do this</a>
+  <a class="anchor" href="#an-epic-games-post-about-how-to-do-this">#</a>
+</h2>
+<h2 class="heading" id="bear-a-tool-to-make-clangd-database-files">
+  <a href="https://github.com/rizsotto/Bear">Bear, a tool to make clangd database files</a>
+  <a class="anchor" href="#bear-a-tool-to-make-clangd-database-files">#</a>
+</h2>
 <h2 class="heading" id="chat-gpt-archive-comming-soon">
   [](Chat GPT Archive (Comming Soon))
   <a class="anchor" href="#chat-gpt-archive-comming-soon">#</a>
+</h2>
+<h2 class="heading" id="commands-to-build-clangd-database-for-project">
+  <a href="/CustomScripts">Commands to Build ClangD database for project</a>
+  <a class="anchor" href="#commands-to-build-clangd-database-for-project">#</a>
+</h2>
+<p>(commands and scripts to build compile_commands.json)</p>
+<h2 class="heading" id="nvimlspsetup-sixtypercentcompilecommandsandrsp">
+  NVimLSPSetup <a href="/SixtyPercentCompileCommandsAndRSP">SixtyPercentCompileCommandsAndRSP</a>
+  <a class="anchor" href="#nvimlspsetup-sixtypercentcompilecommandsandrsp">#</a>
 </h2>
 
     </div>
@@ -189,6 +217,15 @@
         </div>
 
         <div class="single-pagination-next">
+            
+            <div class="single-pagination-container-next">
+                <div class="single-pagination-text">
+                    <a href="/customscripts/">
+                        CustomScripts
+                    </a>
+                </div>
+                <div class="single-pagination-text">→</div>
+            </div>
             
         </div>
 
